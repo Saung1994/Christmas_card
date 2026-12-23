@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5C0A1D">
+<title>Gift reveal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wdth,wght@100..125,100..700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=Pinyon+Script&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
+<style>
+:root {--bg:        #6E0E24;
+--bg-hi:     #8C1832;
+--bg-mid:    #7A1129;
+--bg-lo:     #5C0A1D;
+--ivory:     #F7EFE6;
+--ivory-90:  rgba(247,239,230,0.9);
+--ivory-80:  rgba(247,239,230,0.8);
+--ivory-75:  rgba(247,239,230,0.75);
+--gold:      #EDCB80;
+--gold-pale: #FFF2C8;
+--gold-mid:  #D6AA55;
+--wine-ink:  #5C0A1D;
+--tag-ink:   #6E0E24; }
+* { box-sizing:border-box; letter-spacing:normal; }
+html,body { margin:0; background:#5C0A1D; color:var(--ivory); font-family:Quicksand,system-ui,sans-serif; }
+button { font:inherit; cursor:pointer; color:inherit; }
+.gift-section { position:relative; overflow:hidden; display:flex; align-items:center; width:100%; min-height:max(720px,100vh); padding:72px 24px; background: radial-gradient(ellipse 80% 90% at 32% 42%, #8C1832 0%, #7A1129 42%, #5C0A1D 100%); }
+.specks,.speck { position:absolute; pointer-events:none; }
+.specks { inset:0; }
+.speck { border-radius:50%; background:var(--gold); box-shadow:0 0 6px rgba(226,190,120,.6); animation:twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 0%,100%{opacity:.25;transform:scale(.8)} 50%{opacity:1;transform:scale(1)} }
+.illustration { position:absolute; fill:none; stroke:var(--gold); stroke-width:.8; stroke-linecap:round; stroke-linejoin:round; opacity:.92; overflow:visible; pointer-events:none; }
+.illustration .dot { fill:var(--gold); stroke:none; }
+.pine {left:0;top:0;width:340px;height:200px;}
+.baubles {right:3%;top:0;width:230px;height:280px;}
+.holly {left:2%;bottom:2%;width:240px;height:180px;}
+.tree {right:1.5%;bottom:0;width:230px;height:430px;}
+.small-art {transform:translate(-50%,-50%);opacity:.88;}
+.grid { position:relative; width:100%; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:32px; align-items:center; }
+.copy { min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; padding:0 8px; }
+.oval {display:inline-flex;flex-direction:column;align-items:center;padding:10px 26px;border:1.5px solid var(--ivory);border-radius:50%;font:700 13px/1.2 Quicksand,system-ui,sans-serif;text-transform:uppercase;}
+.title { margin:0;width:100%;max-width:580px;display:flex;flex-direction:column;align-items:center;color:var(--ivory);font-weight:400; }
+.title-script { position:relative;z-index:1;font:400 clamp(100px,11vw,166px)/1.05 'Pinyon Script',cursive; margin-bottom:-.3em;padding:0 .18em; transform:rotate(-5deg) translateX(4%); background:linear-gradient(100deg,#B07F34 0%,#F6DE9C 22%,#D4A24C 42%,#FFF3C9 58%,#E2B661 74%,#A8772D 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(40,0,10,.35));animation:gold-shine 6s ease-in-out infinite;white-space:nowrap; }
+@keyframes gold-shine { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+.title-caps {display:inline-block;font-family:Kalnia,Didot,serif;font-stretch:100%;font-size:clamp(66px,7.4vw,106px);font-weight:450;letter-spacing:-.07em;line-height:.86;text-transform:uppercase;transform:scaleX(.72);white-space:nowrap;}
+.lede {margin:0;max-width:440px;font:500 18px/1.5 Quicksand,system-ui,sans-serif;color:var(--ivory-90);}
+.cta-stack {display:grid;min-height:168px;max-width:440px;width:100%;justify-items:center;align-items:start;}
+.cta-closed {grid-area:1/1;display:flex;flex-direction:column;align-items:center;}
+.cta-closed {gap:4px;opacity:1;transform:translateY(0);visibility:visible;transition:opacity 350ms ease 250ms,transform 450ms cubic-bezier(.2,.8,.2,1) 250ms,visibility 0s linear 250ms;}
+.cta-closed p {margin:0;font:500 16px Quicksand,system-ui,sans-serif;color:rgba(247,239,230,.88);}
+.link-btn {display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:12px 4px;font:700 16px Quicksand,system-ui,sans-serif;color:var(--ivory);transition:color 200ms,gap 300ms cubic-bezier(.2,.9,.2,1);}
+.link-btn span {text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--gold);}
+.link-btn:hover {color:white;gap:16px;}
+.is-open .cta-closed {opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity 350ms ease,transform 450ms cubic-bezier(.2,.8,.2,1),visibility 0s linear 350ms;}
+.stage {display:flex;justify-content:center;align-items:flex-end;position:relative;min-width:0;min-height:560px;}
+.spotlight {position:absolute;left:calc(50% - 60px);top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,206,.16) 0%,rgba(255,214,206,.05) 40%,rgba(255,214,206,0) 68%);pointer-events:none;}
+.gift-btn {position:relative;left:-60px;width:460px;flex:0 0 460px;height:560px;padding:0;border:0;background:none;cursor:pointer;isolation:isolate;}
+.gift-btn:focus-visible {outline:1px solid var(--ivory);outline-offset:8px;border-radius:4px;}
+.link-btn:focus-visible {outline:1px solid var(--ivory);outline-offset:5px;}
+.gift-btn > span,.gift-btn > svg,.gift-btn img {pointer-events:none;}
+.floor-shadow {position:absolute;left:50%;bottom:62px;width:380px;height:44px;margin-left:-186px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(28,0,8,.6) 0%,rgba(28,0,8,.25) 45%,rgba(28,0,8,0) 72%);}
+.inner-glow {position:absolute;left:50%;bottom:300px;width:360px;height:220px;margin-left:-180px;border-radius:50%;background:radial-gradient(ellipse at 50% 85%,rgba(255,226,170,.6) 0%,rgba(255,214,190,.18) 40%,rgba(255,214,190,0) 70%);opacity:0;z-index:1;transition:opacity 700ms ease 150ms;}
+.frame {position:absolute;left:50%;bottom:40px;width:414px;height:432px;margin-left:-207px;display:block;}
+.box-inside {z-index:1;overflow:visible;opacity:0;transition:opacity 300ms ease;}
+.box-body,.mouth-rim {z-index:3;}
+.mouth-rim {opacity:0;transition:opacity 300ms ease;}
+.lid {z-index:4;transform-origin:207px 60px;transform:translate(0,0) rotate(0deg);opacity:1;transition:transform 700ms cubic-bezier(.3,.7,.2,1),opacity 400ms ease;}
+.lid-hover,.lid-nudge {position:absolute;inset:0;display:block;}
+.lid-hover {transition:transform 350ms cubic-bezier(.2,.9,.2,1);}
+.lid-nudge {transform-origin:207px 200px;}
+.gift-section:not(.is-open) .gift-btn:hover .lid-hover {transform:translateY(-8px) rotate(-1deg);}
+.box-lid {position:absolute;left:0;top:0;display:block;transform:translateY(13px) scale(1.05);transform-origin:199px 200px;}
+.tag-clip {z-index:2;clip-path:polygon(-300px -900px,714px -900px,714px 142px,373px 142px,199px 208px,31px 139px,-300px 139px);}
+.tag {position:absolute;left:199px;bottom:-30px;width:232px;height:244px;margin-left:-116px;transform:translateY(0) rotate(0deg);opacity:0;transition:transform 800ms cubic-bezier(.2,1.25,.35,1),opacity 200ms ease 500ms;filter:drop-shadow(0 14px 30px rgba(30,0,8,.35));}
+.tag-paper {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:34px 18px 18px;background:linear-gradient(170deg,#FFF9F2 0%,#F6ECDF 100%);color:var(--tag-ink);clip-path:polygon(14% 0,86% 0,100% 9%,100% 100%,0 100%,0 9%);-webkit-mask-image:radial-gradient(circle at 50% 16px,transparent 4.5px,#000 5.5px);mask-image:radial-gradient(circle at 50% 16px,transparent 4.5px,#000 5.5px);}
+.eyelet {position:absolute;top:8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2.5px solid #D6AA55;box-shadow:inset 0 1px 1px rgba(60,30,0,.35),0 1px 1px rgba(255,255,255,.6);}
+.for-you {font:400 34px/1 'Pinyon Script',cursive;}
+.discount {display:inline-block;font:40 8px/1 Kalnia,Didot,serif;font-variant-numeric:lining-nums;letter-spacing:-.06em;margin:2px 0 -2px;transform:scaleX(.8);white-space:nowrap;}
+.on-everything {font:700 12px Quicksand,system-ui,sans-serif;text-transform:uppercase;margin-top:6px;}
+.tag-rule {width:48px;height:1px;flex-shrink:0;background:rgba(110,14,36,.35);margin:16px 0 12px;}
+.until {font:400 22px/1 'Pinyon Script',cursive;white-space:nowrap;}
+.confetti {position:absolute;left:50%;bottom:330px;margin-left:-3px;z-index:5;opacity:0;transform:translate(0,0) rotate(0) scale(.3);transition:transform 1100ms cubic-bezier(.12,.8,.25,1),opacity 500ms ease;}
+.is-open .lid {transform:translate(210px,-250px) rotate(34deg);opacity:0;transition:transform 700ms cubic-bezier(.3,.7,.2,1),opacity 400ms ease 280ms;}
+.is-open .inner-glow,.is-open .box-inside,.is-open .mouth-rim {opacity:1;}
+.is-open .tag {transform:translateY(-262px) rotate(-4deg);opacity:1;transition:transform 800ms cubic-bezier(.2,1.25,.35,1) 180ms,opacity 200ms ease 120ms;}
+.is-open .confetti {transform:translate(var(--tx),var(--ty)) rotate(var(--rot));opacity:1;transition-delay:var(--delay);}
+@keyframes draw  { to { stroke-dashoffset: 0 } }
+@keyframes dotin { to { opacity: 1 } }
+.draw path:not(.dot) { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation-name: draw;
+                       animation-timing-function: cubic-bezier(.45,0,.25,1); animation-fill-mode: both; }
+.draw .dot { opacity: 0; animation: dotin .9s ease both; }   /* delay set inline */@keyframes gift-nudge { 0%,78%,100%{transform:translateY(0) rotate(0)} 83%{transform:translateY(-14px) rotate(-2.5deg)}
+                        88%{transform:translateY(0) rotate(0)} 93%{transform:translateY(-6px) rotate(1.5deg)} 97%{transform:translateY(0) rotate(0)} }
+.lid-nudge.is-nudging { animation: gift-nudge 3.6s cubic-bezier(.3,1.3,.5,1) infinite }
+/* Preserve the original 460 × 560 geometry at every viewport width. */
+@media(max-width:999px){.gift-btn{left:0;}.spotlight{left:50%;}}
+@media(max-width:760px){.tree{display:none;}.pine{transform:scale(.7);transform-origin:top left;}.baubles{transform:scale(.7);transform-origin:top right;}.gift-section{padding:56px 16px;}.title-script{font-size:clamp(72px,15vw,126px);}.title-caps{font-size:clamp(60px,11vw,90px);}}
+@media(max-width:480px){.gift-btn{transform:scale(.82);transform-origin:50% 100%;}.stage{min-height:470px;height:470px;}.title-script{font-size:clamp(68px,18vw,100px);}.title-caps{font-size:clamp(56px,14vw,66px);}}
+@media(max-width:390px){.gift-btn{transform:scale(.66);}.stage{min-height:390px;height:390px;}.title-script{font-size:68px;}.title-caps{font-size:56px;}.lede{font-size:16px;}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important;}.draw path:not(.dot){stroke-dashoffset:0;}.draw .dot,.speck{opacity:1;}}
+</style>
+</head>
+<body>
+<section class="gift-section" aria-labelledby="gift-title">
+  <div class="specks" aria-hidden="true"></div>
+  <svg class="illustration pine" viewBox="0 0 340 200" aria-hidden="true"></svg>
+  <svg class="illustration baubles" viewBox="0 0 230 280" aria-hidden="true"></svg>
+  <svg class="illustration holly" viewBox="0 0 240 180" aria-hidden="true"></svg>
+  <svg class="illustration tree" viewBox="0 0 230 430" aria-hidden="true"></svg>
+  <div class="grid">
+    <div class="copy">
+      <span class="oval"><span>Only</span><span>For You</span></span>
+      <h1 class="title" id="gift-title"><span class="title-script">Christmas</span><span class="title-caps">Surprise</span><span class="title-caps">gift</span></h1>
+      <p class="lede">Open the box and unwrap your holiday gift!</p>
+      <div class="cta-stack">
+        <div class="cta-closed"><button class="link-btn" type="button" id="openGift"></button></div>
+      </div>
+    </div>
+    <div class="stage">
+      <span class="spotlight" aria-hidden="true"></span>
+      <button class="gift-btn" type="button" aria-label="Open the gift" aria-expanded="false">
+        <span class="floor-shadow" aria-hidden="true"></span><span class="inner-glow" aria-hidden="true"></span>
+        <span class="tag-clip frame"><span class="tag"><span class="tag-paper"><span class="eyelet"></span><span class="for-you">For you</span><span class="on-everything">Just Check<br>In Game</span><span class="tag-rule"></span><span class="until">Available Until Christmas</span><span class="discount">(Just Kidding)</span></span></span></span>
+        <svg class="box-inside frame" viewBox="0 0 414 432" aria-hidden="true">
+          <defs><clipPath id="gift-mouth"><polygon points="199.2,207.6 31.2,139.2 205.2,73.8 373.2,142.2"/></clipPath><linearGradient id="wall-left" x2="0" y2="1"><stop stop-color="#5E0F22"/><stop offset="1" stop-color="#1E0309"/></linearGradient><linearGradient id="wall-right" x2="0" y2="1"><stop stop-color="#3C0715"/><stop offset="1" stop-color="#150206"/></linearGradient></defs>
+          <g clip-path="url(#gift-mouth)"><polygon points="199.2,207.6 31.2,139.2 205.2,73.8 373.2,142.2" fill="#120205"/><polygon points="31.2,139.2 205.2,73.8 205.2,163.8 31.2,229.2" fill="url(#wall-left)"/><polygon points="205.2,73.8 373.2,142.2 373.2,232.2 205.2,163.8" fill="url(#wall-right)"/></g><path d="M31.2 139.2 L205.2 73.8 L373.2 142.2" stroke="#7A1530" stroke-width="1.6" fill="none"/>
+        </svg>
+        <img class="box-body frame" src="https://media.kolpusites.com/christmas-section/caja-cuerpo.webp" alt="" aria-hidden="true" width="414" height="432">
+        <svg class="mouth-rim frame" viewBox="0 0 414 432" aria-hidden="true"><path d="M31.2 139.2 L199.2 207.6 L373.2 142.2" fill="none" stroke="#8C1A36" stroke-width="1.8"/></svg>
+        <span class="lid frame" aria-hidden="true"><span class="lid-hover"><span class="lid-nudge is-nudging"><img class="box-lid" src="https://media.kolpusites.com/christmas-section/caja-tapa.webp" alt="" width="414" height="432"></span></span></span>
+      </button>
+    </div>
+  </div>
+</section>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const section = $('.gift-section'), gift = $('.gift-btn'), closed = $('.cta-closed');
+let open = false;
+function setOpen(v) {
+  const previousFocus = document.activeElement;
+  open = Boolean(v);
+  section.classList.toggle('is-open', open);
+  $('.lid-nudge').classList.toggle('is-nudging', !open);
+  gift.setAttribute('aria-label',open ? 'Close the gift' : 'Open the gift');
+  gift.setAttribute('aria-expanded', String(open));
+  closed.setAttribute('aria-hidden',String(open));
+  closed.inert=open;
+  if (open && closed.contains(previousFocus)) gift.focus({preventScroll:true});
+}
+gift.addEventListener('click',()=>setOpen(!open));
+$('#openGift').addEventListener('click',()=>setOpen(true));
+const specks=[[3,10,3],[7,34,2],[12,6,2],[5,66,3],[15,52,2],[2,88,3],[21,22,2],[27,9,3],[33,93,2],[40,16,2],[46,80,3],[50,5,2],[57,34,3],[61,95,2],[66,10,2],[71,62,3],[76,4,2],[83,22,3],[87,74,2],[91,12,3],[96,40,2],[94,90,3],[79,92,2],[54,56,2],[25,76,2],[37,48,2],[98,64,2],[68,84,2],[12,92,2],[44,30,2]];
+specks.forEach(([x,y,size],i)=>{const el=document.createElement('span');el.className='speck';el.style.cssText=`left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${(i*.41)%3.2}s`;$('.specks').append(el);});
+const targets=[[-190,-150,40],[-150,-260,-30],[-95,-330,70],[-40,-370,-15],[30,-360,35],[90,-320,-60],[150,-250,20],[195,-160,-45],[-215,-60,80],[215,-70,-80],[-120,-200,10],[120,-205,-20],[-60,-250,55],[60,-270,-35],[-175,-310,25],[175,-300,-65]];
+targets.forEach(([x,y,r],i)=>{const el=document.createElement('span');el.className='confetti';el.setAttribute('aria-hidden','true');el.style.cssText=`--tx:${x}px;--ty:${y}px;--rot:${r*4}deg;--delay:${180+i*18}ms;width:${i%3===0?6:5}px;height:${i%3===0?6:11}px;border-radius:${i%3===0?'50%':'1px'};background:${['#EDCB80','#FFF2C8','#D6AA55','#EDCB80'][i%4]}`;gift.append(el);});
+setOpen(false);
+// Procedural illustrations: split every absolute M into a separate animated path.
+const seq = (items, start, span, dur) => {            // items: [[d, strokeWidth], ...] in drawing order
+  const subs = [];
+  for (const [d, w] of items) for (const s of d.trim().split(/(?=M)/)) if (s.trim()) subs.push([s.trim(), w]);
+  const n = Math.max(1, subs.length - 1);
+  return subs.map(([d, w], i) => ({ d, w, delay: start + span * i / n, dur }));
+};
+const f = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+const quad = (a,c,b,t) => { const u=1-t; return [u*u*a[0]+2*u*t*c[0]+t*t*b[0], u*u*a[1]+2*u*t*c[1]+t*t*b[1]]; };
+const tang = (a,c,b,t) => { const u=1-t; const dx=2*u*(c[0]-a[0])+2*t*(b[0]-c[0]); const dy=2*u*(c[1]-a[1])+2*t*(b[1]-c[1]); const l=Math.hypot(dx,dy)||1; return [dx/l,dy/l]; };
+const circ = (x,y,r) => `M${(x-r).toFixed(1)} ${y.toFixed(1)} a${r} ${r} 0 1 0 ${2*r} 0 a${r} ${r} 0 1 0 ${-2*r} 0`;
+const stem = (a,c,b) => 'M'+f(a)+' Q'+f(c)+' '+f(b);
+const branch = (a,c,b,L,step,fw=0.55,sd=0.83,off=0) => {
+  let d='';
+  for (let t=step*(1+off); t<=1.0001; t+=step) {
+    const p=quad(a,c,b,t), g=tang(a,c,b,t), n=[-g[1],g[0]];
+    const len=L*(1-0.45*t)*(0.9+0.2*Math.sin(t*37));
+    for (const s of [1,-1]) {
+      const e=[p[0]+(g[0]*fw+s*n[0]*sd)*len, p[1]+(g[1]*fw+s*n[1]*sd)*len];
+      const m=[p[0]+(g[0]*fw+s*n[0]*sd)*len*0.5+n[0]*s*1.2, p[1]+(g[1]*fw+s*n[1]*sd)*len*0.5+n[1]*s*1.2];
+      d+=' M'+f(p)+' Q'+f(m)+' '+f(e);
+    }
+  }
+  return d;
+};
+const B = [[[0,24],[150,0],[320,70],22,0.018],[[45,19],[55,45],[62,72],12,0.07],[[92,18],[118,48],[150,78],14,0.06],
+           [[187,29],[206,58],[232,86],13,0.065],[[268,48],[290,40],[312,28],10,0.09],[[20,22],[22,6],[30,-6],9,0.12]];
+const pineStem = B.map(b=>stem(b[0],b[1],b[2])).join(' ');
+const pine     = B.map(b=>branch(b[0],b[1],b[2],b[3],b[4])).join(' ');
+const pine2    = B.map(b=>branch(b[0],b[1],b[2],b[3]*0.72,b[4],0.85,0.5,0.5)).join(' ');
+// pinecone hanging at (150,97)
+let cone='M140.5 97 a 9.5 16 0 1 0 19 0 a 9.5 16 0 1 0 -19 0 M150 80 L150 113 M150 78 l-4 4 M150 78 l4 4';
+for (let k=0;k<7;k++){ const y=84+k*4.4, w=9.5*Math.sin(Math.PI*(k+0.8)/7.6);
+  cone+=` M${(150-w).toFixed(1)} ${y.toFixed(1)} Q150 ${(y+5).toFixed(1)} ${(150+w).toFixed(1)} ${y.toFixed(1)}`; }
+const leaf = (bx,by,deg,len,W) => {
+  const a=deg*Math.PI/180, ax=Math.cos(a), ay=Math.sin(a), nx=-ay, ny=ax;
+  const P=(t,o)=>[bx+ax*len*t+nx*o, by+ay*len*t+ny*o];
+  const w=t=>W*Math.sin(Math.PI*Math.min(1,Math.max(0,t))); const N=6;
+  const outline=sc=>{ let d='M'+f(P(0,0));
+    for (const s of [1,-1]) { const idx=s===1?[1,2,3,4,5,6]:[5,4,3,2,1,0]; let prev=s===1?0:N;
+      for (const i of idx){ const t0=prev/N,t1=i/N,tm=(t0+t1)/2;
+        d+=' Q'+f(P(tm,s*w(tm)*0.55*sc))+' '+f(P(t1,(i===N||i===0)?0:s*w(t1)*sc)); prev=i; } }
+    return d+' Z'; };
+  let v='M'+f(P(-0.12,0))+' L'+f(P(0.96,0));
+  for (let i=1;i<N;i++){ const t=i/N; for (const s of [1,-1])
+    v+=' M'+f(P(t-0.09,0))+' Q'+f(P(t-0.02,s*w(t)*0.35))+' '+f(P(t+0.02,s*w(t)*0.7)); }
+  return outline(1)+' '+outline(0.78)+' '+v;
+};
+const holly = leaf(118,118,-152,100,26)+' '+leaf(122,118,-28,104,27)+' '+leaf(116,124,165,72,19);
+const flake = r => { const c=r+2; let d='';
+  for (let k=0;k<6;k++){ const a=k*Math.PI/3-Math.PI/2, dx=Math.cos(a), dy=Math.sin(a);
+    d+=' M'+f([c,c])+' L'+f([c+dx*r,c+dy*r]);
+    for (const [fr,bl] of [[0.38,0.3],[0.62,0.24],[0.84,0.13]]){ const bx=c+dx*r*fr, by=c+dy*r*fr;
+      for (const s of [1,-1]){ const b=a+s*Math.PI/4; d+=' M'+f([bx,by])+' L'+f([bx+Math.cos(b)*r*bl, by+Math.sin(b)*r*bl]); } } }
+  for (let k=0;k<=6;k++){ const a=k*Math.PI/3-Math.PI/3; d+=(k?' L':' M')+f([c+Math.cos(a)*r*0.18, c+Math.sin(a)*r*0.18]); }
+  for (let k=0;k<=6;k++){ const a=k*Math.PI/3-Math.PI/2; d+=(k?' L':' M')+f([c+Math.cos(a)*r*0.3, c+Math.sin(a)*r*0.3]); }
+  for (let k=0;k<6;k++){ const a=k*Math.PI/3-Math.PI/2, dx=Math.cos(a), dy=Math.sin(a), nx=-dy, ny=dx, q=r*0.07, tip=[c+dx*r,c+dy*r];
+    d+=' M'+f(tip)+' L'+f([tip[0]+dx*q*1.6+nx*q, tip[1]+dy*q*1.6+ny*q])+' L'+f([tip[0]+dx*q*3.2, tip[1]+dy*q*3.2])+' L'+f([tip[0]+dx*q*1.6-nx*q, tip[1]+dy*q*1.6-ny*q])+' Z';
+    const a2=a+Math.PI/6; d+=' M'+f([c+Math.cos(a2)*r*0.3, c+Math.sin(a2)*r*0.3])+' L'+f([c+Math.cos(a2)*r*0.46, c+Math.sin(a2)*r*0.46]); }
+  return d; };
+const sparkle = r => { const c=r+2;
+  let d='M'+f([c,c-r])+' Q'+f([c,c])+' '+f([c+r,c])+' Q'+f([c,c])+' '+f([c,c+r])+' Q'+f([c,c])+' '+f([c-r,c])+' Q'+f([c,c])+' '+f([c,c-r])+' Z';
+  for (let k=0;k<4;k++){ const a=Math.PI/4+k*Math.PI/2; d+=' M'+f([c+Math.cos(a)*r*0.3, c+Math.sin(a)*r*0.3])+' L'+f([c+Math.cos(a)*r*0.55, c+Math.sin(a)*r*0.55]); }
+  return d; };
+
+function makeTree(){
+  const cx=115, tr={outline:'',needles:'',garland:'',baubles:'',star:'',base:'',beads:''};
+  const star=(x,y,R,r)=>Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,k=i%2?r:R;return (i?' L':' M')+f([x+Math.cos(a)*k,y+Math.sin(a)*k]);}).join('')+' Z';
+  let lastBot;
+  for(let i=0;i<5;i++){
+    const top=52+i*50,bot=top+94,hw=28+i*19,tw=i===0?0:hw*.3,mid=(top+bot)/2,n=3+i;
+    lastBot=bot;
+    const la=[cx-tw,top],lc=[cx-hw*.5,mid+10],lb=[cx-hw,bot],ra=[cx+tw,top],rc=[cx+hw*.5,mid+10],rb=[cx+hw,bot];
+    tr.outline+=' M'+f(la)+' Q'+f(lc)+' '+f(lb);
+    for(let k=0;k<n;k++){
+      const x0=cx-hw+2*hw*k/n,x1=cx-hw+2*hw*(k+1)/n,xm=(x0+x1)/2;
+      tr.outline+=' Q'+f([xm,bot+10])+' '+f([x1,bot]);
+      for(let j=-2;j<=2;j++)tr.needles+=' M'+f([xm+j*(x1-x0)*.16,bot+5-Math.abs(j)*1.6])+' l'+f([j*.8,5]);
+      const vy=bot-14-(k%2)*6;tr.needles+=' M'+f([xm-4,vy-4])+' L'+f([xm,vy])+' L'+f([xm+4,vy-4]);
+    }
+    tr.outline+=' Q'+f(rc)+' '+f(ra);
+    for(let t=.08;t<=.98;t+=.075){const l=quad(la,lc,lb,t),r=quad(ra,rc,rb,t);tr.needles+=' M'+f(l)+' l-5 3.5 M'+f([l[0]+1,l[1]+1])+' l-3 5 M'+f(r)+' l5 3.5 M'+f([r[0]-1,r[1]+1])+' l3 5';}
+    for(let row=0;row<3;row++){const y=top+26+row*20;if(y>bot-18)break;const span=hw*((y-top)/(bot-top))*.8;for(let x=cx-span;x<=cx+span;x+=13)tr.needles+=' M'+f([x-3,y-3])+' L'+f([x,y])+' L'+f([x+3,y-3]);}
+    if(i){const ga=quad(la,lc,lb,.55),gb=quad(ra,rc,rb,.55),gc=[cx,ga[1]+22];tr.garland+=' M'+f(ga)+' Q'+f(gc)+' '+f(gb);for(let t=0;t<=1;t+=.07){const p=quad(ga,gc,gb,t);tr.beads+=' '+circ(p[0],p[1],1.5);}}
+    const ornaments=i===0?[[0,.75,4.5]]:[[-.62,.9,6],[.15,.62,5.5],[.66,.93,6]];
+    for(const [o,fr,r] of ornaments){const x=cx+o*hw,y=top+fr*(bot-top);tr.baubles+=` M${f([x,y-r-6])} V${(y-r-3).toFixed(1)} M${f([x-2.5,y-r-3])} h5 v3 h-5 Z ${circ(x,y,r)} M${f([x-r,y])} Q${f([x,y+2.6])} ${f([x+r,y])} M${f([x-.55*r,y-.45*r])} a${.7*r} ${.7*r} 0 0 1 ${.4*r} ${-.35*r}`;}
+    if(i===2||i===4)tr.baubles+=star(cx-hw*.15,top+(bot-top)*.88,7,3.2);
+  }
+  tr.star=star(cx,38,14,6)+star(cx,38,6.5,2.6);
+  for(let k=0;k<12;k++){const a=(k*30+15)*Math.PI/180,r=k%2?30:24;tr.star+=' M'+f([cx+18*Math.cos(a),38+18*Math.sin(a)])+' L'+f([cx+r*Math.cos(a),38+r*Math.sin(a)]);}
+  tr.base=`M${cx-11} ${lastBot+4} V412 M${cx+11} ${lastBot+4} V412 M${cx-5} ${lastBot+10} v18 M${cx+4} ${lastBot+20} v22 M${cx-1} ${lastBot+40} v14 M6 412 H224`;
+  for(let x=9;x<224;x+=9)tr.base+=` M${x} 412 l${x%2?2:-2} -4`;
+  function present(x,y,w,h,bow){const mx=x+w/2;let d=` M${x} ${y} h${w} v${h} h${-w} Z M${x-3} ${y-8} h${w+6} v8 h${-w-6} Z M${mx-4} ${y-8} V${y+h} M${mx+4} ${y-8} V${y+h}`;if(bow)d+=` M${mx} ${y-8} C${mx-6} ${y-22} ${mx-20} ${y-16} ${mx} ${y-8} C${mx+6} ${y-22} ${mx+20} ${y-16} ${mx} ${y-8} M${mx} ${y-8} l-7 10 M${mx} ${y-8} l7 10`;for(let k=0;k<3;k++)d+=` M${x+3+k*3} ${y+h-4} v-2`;return d;}
+  tr.base+=present(22,372,56,40,true)+present(150,382,46,30,true)+present(84,392,22,20,false)+present(200,394,18,18,false);
+  return tr;
+}
+const NS='http://www.w3.org/2000/svg';
+function path(svg,d,w,delay,dur,dot=false){const el=document.createElementNS(NS,'path');el.setAttribute('d',d);el.setAttribute('pathLength','1');if(dot){el.classList.add('dot');}else{el.setAttribute('stroke-width',w);el.style.animationDuration=dur+'s';}el.style.animationDelay=delay+'s';svg.append(el);}
+function paint(svg,items,start,span,dur,dots=[],dotDelay=0){for(const p of seq(items,start,span,dur))path(svg,p.d,p.w,p.delay,p.dur);for(const d of dots)path(svg,d,0,dotDelay,.9,true);}
+const pineOrnaments = ["M139 21 V 86", "M135 86 h8 v6 h-8 Z M137 86 v6 M139 86 v6 M141 86 v6 M136.5 86 a 2.5 2.5 0 0 1 5 0", "M128 104 a 11 11 0 1 0 22 0 a 11 11 0 1 0 -22 0 M128.3 101 Q139 105 149.7 101 M128.3 107 Q139 111 149.7 107 M139 93 Q134 104 139 115 M139 93 Q144 104 139 115 M131 98 a 9 9 0 0 1 5 -4 M136 116 l3 5 l3 -5", "M253 46 V 96", "M253 97 l 3.2 7 7.6 0.8 -5.7 5.1 1.6 7.5 -6.7 -3.8 -6.7 3.8 1.6 -7.5 -5.7 -5.1 7.6 -0.8 Z M253 102 l 1.6 3.5 3.8 0.4 -2.8 2.5 0.8 3.7 -3.4 -1.9 -3.4 1.9 0.8 -3.7 -2.8 -2.5 3.8 -0.4 Z M253 92 v-3 M265 104 l3 -1 M241 104 l-3 -1", "M200 34 V 70 M193 70 C 193 62, 207 62, 207 70 L 209 80 H 191 Z M195 70 C 196 66, 204 66, 205 70 M191 80 Q 200 84 209 80 M200 80 V 84 M198.5 85.5 a 1.5 1.5 0 1 0 3 0 a 1.5 1.5 0 1 0 -3 0 M200 34 c -8 -6 -14 0 -10 4 c 3 3 8 0 10 -4 c 2 4 7 7 10 4 c 4 -4 -2 -10 -10 -4"];
+const hanging = ["M40 0 V 113 M36 117 a 4 4 0 1 1 8 0 M33 118 h14 v9 h-14 Z M36.5 118 v9 M40 118 v9 M43.5 118 v9", "M14 153 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0 M15.6 144 Q40 152 64.4 144 M15.6 162 Q40 170 64.4 162 M16 155 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 M27 133 a 20 20 0 0 1 9 -6 M37 179 l3 6 l3 -6 M22 138 Q40 132 58 138", "M120 0 V 174 M120 22 c -10 -8 -18 -2 -14 4 c 3 4 10 2 14 -4 c 4 6 11 8 14 4 c 4 -6 -4 -12 -14 -4 Z M120 22 l -6 12 M120 22 l 6 12 M116 178 a 4 4 0 1 1 8 0 M112 180 h16 v10 h-16 Z M115 180 v10 M118.5 180 v10 M121.5 180 v10 M125 180 v10", "M86 224 a 34 34 0 1 0 68 0 a 34 34 0 1 0 -68 0 M86 224 Q120 238 154 224 M86 224 Q120 210 154 224 M120 190 Q 96 224 120 258 M120 190 Q 144 224 120 258 M120 190 Q 108 224 120 258 M120 190 Q 132 224 120 258 M120 212 Q 121 223 132 224 Q 121 225 120 236 Q 119 225 108 224 Q 119 223 120 212 Z M120 216 V 232 M112 224 H 128 M98 204 a 26 26 0 0 1 12 -10 M117 258 l3 7 l3 -7", "M196 0 V 58 M192 62 a 4 4 0 1 1 8 0 M191 63 h10 v7 h-10 Z M196 71 C 214 92, 218 122, 196 162 C 174 122, 178 92, 196 71 Z M196 82 C 208 98, 210 122, 196 150 C 182 122, 184 98, 196 82 Z M196 71 V 162 M183 104 H 209 M182 120 H 210 M186 136 H 206 M196 162 V 174 M193.4 177 a 2.6 2.6 0 1 0 5.2 0 a 2.6 2.6 0 1 0 -5.2 0 M186 112 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 M188 128 l4 4 l4 -4 l4 4 l4 -4 l4 4"];
+const berries = "M102 121 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 M120 119 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 M111 106 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 M105 117 a 5 5 0 0 1 3 -2.5 M123 115 a 5 5 0 0 1 3 -2.5 M114 102 a 5 5 0 0 1 3 -2.5 M110 127.5 l-1.5 1.5 M110 127.5 l1.5 1.5 M128 125.5 l-1.5 1.5 M128 125.5 l1.5 1.5 M119 112.5 l-1.5 1.5 M119 112.5 l1.5 1.5";
+const pineItems=B.flatMap(b=>[[stem(b[0],b[1],b[2]),1.2],[branch(b[0],b[1],b[2],b[3],b[4]),.8],[branch(b[0],b[1],b[2],b[3]*.72,b[4],.85,.5,.5),.6]]);
+paint($('.pine'),[...pineItems,[cone,.8],...pineOrnaments.map(d=>[d,.8])],.1,1.9,.45,[[70,58,2.2],[205,72,2.2],[290,62,1.8],[113.6,44,1.6],[31.6,46,1.6]].map(p=>circ(...p)),2.4);
+paint($('.baubles'),hanging.map(d=>[d,.8]),.4,1.9,.6,[[30,171],[40,173],[50,171],[100,238],[140,238],[120,246],[100,210],[140,210]].map(p=>circ(...p,1.3)),2.8);
+paint($('.holly'),[[holly,.8],[berries,.8]],.8,1.5,.5);
+const tree=makeTree();paint($('.tree'),[[tree.outline,1.1],[tree.star,1],[tree.base,.8],[tree.garland,.8],[tree.baubles,.8],[tree.needles,.55]],.4,2.7,.35,tree.beads.trim().split(/(?=M)/),3.2);
+const flakes=[[47,7,14],[7,50,11],[94,56,13],[55,90,9],[69,5,10],[27,93,10],[86,90,8]];
+const sparkles=[[51,42,10],[15,18,8],[83,32,9],[39,85,7],[3,74,7]];
+[...flakes,...sparkles].forEach(([x,y,r],k)=>{const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','illustration small-art');svg.setAttribute('aria-hidden','true');svg.setAttribute('viewBox',`0 0 ${2*r+4} ${2*r+4}`);svg.style.cssText=`left:${x}%;top:${y}%;width:${2*r+4}px;height:${2*r+4}px`;section.insertBefore(svg,$('.grid'));paint(svg,[[k<flakes.length?flake(r):sparkle(r),.8]],1.2+k*.14,.7,.35);});
+// Hide only during initial drawing preparation, then start all strokes together.
+const arts=[...document.querySelectorAll('.illustration')];
+arts.forEach(svg=>svg.style.visibility='hidden');
+Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(resolve=>setTimeout(resolve,500))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>arts.forEach(svg=>{svg.classList.add('draw');svg.style.visibility='visible';}))));
+</script>
+</body>
+</html>
